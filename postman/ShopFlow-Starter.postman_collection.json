@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "ShopFlow Starter",
+    "description": "Product APIs work. Requests marked [STUDENT TASK] return HTTP 501 until you implement them.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://127.0.0.1:8000" }],
+  "item": [
+    {
+      "name": "Health check",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Get products",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/products" }
+    },
+    {
+      "name": "Get product",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/products/1" }
+    },
+    {
+      "name": "Search products",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/products/search?q=headphones" }
+    },
+    {
+      "name": "[STUDENT TASK] Get cart",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/cart" }
+    },
+    {
+      "name": "[STUDENT TASK] Add to cart",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"product_id\": 1,\n  \"quantity\": 1\n}" },
+        "url": "{{baseUrl}}/api/cart"
+      }
+    },
+    {
+      "name": "[STUDENT TASK] Update cart",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"quantity\": 2\n}" },
+        "url": "{{baseUrl}}/api/cart/1"
+      }
+    },
+    {
+      "name": "[STUDENT TASK] Remove cart item",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/cart/1" }
+    },
+    {
+      "name": "[STUDENT TASK] Apply coupon",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"code\": \"WELCOME20\"\n}" },
+        "url": "{{baseUrl}}/api/coupons/apply"
+      }
+    },
+    {
+      "name": "[STUDENT TASK] Create order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Asha Verma\",\n  \"email\": \"asha.verma@college.edu\",\n  \"phone\": \"9876543210\",\n  \"address\": \"12 MG Road, Bengaluru, Karnataka 560001\",\n  \"coupon_code\": \"WELCOME20\"\n}"
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "[STUDENT TASK] Get order",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/orders/1" }
+    }
+  ]
+}
